@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>楓之谷冒險者公會</title>
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+
+    <style>
+        :root {
+            --maple-orange: #f28c28;
+            --maple-orange-dark: #d96d00;
+
+            --forest-green: #5d8c3b;
+            --forest-light: #88b04b;
+
+            --sky-blue: #7dc7ff;
+            --sky-blue-light: #dff4ff;
+
+            --gold: #ffd54f;
+
+            --cream: #fff8ec;
+            --text-dark: #3d3126;
+        }
+
+        body {
+            background: linear-gradient(
+                to bottom,
+                var(--sky-blue-light),
+                var(--cream)
+            );
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background: linear-gradient(
+                90deg,
+                var(--maple-orange),
+                var(--gold)
+            ) !important;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: #fff7d6 !important;
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--sky-blue-light);
+        }
+
+        .form-control {
+            border: 2px solid var(--forest-light);
+        }
+
+        .form-control:focus {
+            border-color: var(--forest-green);
+            box-shadow: 0 0 0 .2rem rgba(93, 140, 59, .25);
+        }
+
+        .btn-outline-success {
+            border-color: var(--forest-green);
+            color: var(--forest-green);
+        }
+
+        .btn-outline-success:hover {
+            background-color: var(--forest-green);
+            border-color: var(--forest-green);
+        }
+
+        .container {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: white;
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, .12);
+
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, .18);
+        }
+
+        .card-img-top {
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            background:
+                linear-gradient(
+                    to bottom,
+                    white,
+                    #fffaf2
+                );
+        }
+
+        .card-title {
+            color: var(--maple-orange-dark);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .card-title i {
+            margin-right: 8px;
+        }
+
+        .card-text {
+            color: #5a4d42;
+            line-height: 1.8;
+        }
+
+        footer {
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--forest-green),
+                    var(--forest-light)
+                );
+
+            margin-top: 40px;
+            padding: 15px 0;
+        }
+
+        footer .nav-link {
+            color: white !important;
+        }
+
+        footer .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        .nav-link.disabled {
+            color: #fff0c0 !important;
+        }
+
+        @media (max-width:768px) {
+
+            .card-img-top {
+                height: 220px;
+            }
+
+            .card-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-leaf"></i>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse"
+                id="navbarSupportedContent">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                            aria-current="page"
+                            href="#">
+                            <i class="fa-solid fa-tree"></i>
+                            楓葉村
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="fa-solid fa-earth-asia"></i>
+                            世界地圖
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+
+                        <a class="nav-link dropdown-toggle"
+                            href="#"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                            <i class="fa-solid fa-scroll"></i>
+                            冒險選單
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fa-solid fa-dragon me-2"></i>
+                                    熱門狩獵區
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fa-solid fa-crown me-2"></i>
+                                    BOSS攻略
+                                </a>
+                            </li>
+
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fa-solid fa-compass me-2"></i>
+                                    更多冒險資訊...
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link disabled">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                            格蘭蒂斯更新倒數
+                        </a>
+                    </li>
+
+                </ul>
+
+                <form class="d-flex" role="search">
+
+                    <input class="form-control me-2"
+                        type="search"
+                        placeholder="搜尋地圖、職業、BOSS"
+                        aria-label="Search">
+
+                    <button class="btn btn-outline-success"
+                        type="submit">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        搜尋
+
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+
+            <div class="col">
+                <div class="card">
+
+                    <img src="images/bus01.avif"
+                        class="card-img-top"
+                        alt="弓箭手村">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            <i class="fa-solid fa-tree"></i>
+                            弓箭手村
+                        </h5>
+
+                        <p class="card-text">
+                            新手冒險家的起點，這裡聚集了許多弓箭手與熱心村民，
+                            是踏上楓之谷旅程的最佳出發地。
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card">
+
+                    <img src="images/bus02.avif"
+                        class="card-img-top"
+                        alt="魔法森林">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            魔法森林
+                        </h5>
+
+                        <p class="card-text">
+                            充滿神秘魔力的森林，
+                            許多魔法師在此修行，
+                            傳說深處隱藏著古老的秘密。
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card">
+
+                    <img src="images/bus02.avif"
+                        class="card-img-top"
+                        alt="天空之城">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            <i class="fa-solid fa-cloud"></i>
+                            天空之城
+                        </h5>
+
+                        <p class="card-text">
+                            漂浮於雲端的夢幻都市，
+                            搭乘飛船即可前往探索未知的天空世界。
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card">
+
+                    <img src="images/bus01.avif"
+                        class="card-img-top"
+                        alt="時間神殿">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            <i class="fa-solid fa-hourglass"></i>
+                            時間神殿
+                        </h5>
+
+                        <p class="card-text">
+                            守護楓之谷時間流動的重要場所，
+                            強大的怪物與歷史記憶在此沉睡。
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+
+        <ul class="nav justify-content-center">
+
+            <li class="nav-item">
+                <a class="nav-link active"
+                    aria-current="page"
+                    href="#">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+                    本網頁由楓葉勇士公會贊助
+
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+                    官方活動資訊
+
+                </a>
+            </li>
+
+        </ul>
+
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+

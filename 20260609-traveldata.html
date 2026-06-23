@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>opendata - 地方美食</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        @media screen and (max-width: 768px) {
+            .table-768 thead, caption{
+                display: none;
+            }
+            .table-768 tbody tr{
+                display: block;
+                margin-top: 15px;
+                border: 2px solid var(--bs-success);
+                border-radius: 5px;
+            }
+            .table-768 tbody tr td{
+                display: block;
+                /* 避免跑版 溢位 */
+                overflow: hidden;
+            }
+            /* 偽元素 */
+            .table-768 tbody tr td::before{
+                content: attr(data-theme) "：";
+                font-size: 20px;
+                font-weight: bold;
+                color: var(--bs-danger);
+                display: block;
+                float: left;
+                width: 30%;
+                text-align: right;
+                padding-right: 1em;
+            }
+            .table-768 tbody tr td span{
+                display: block;
+                float: left;
+                width: 70%;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(function(){
+            
+            // 載入資料
+            $.ajax({
+                type: "GET",
+                url: "https://data.moa.gov.tw/Service/OpenData/ODwsv/ODwsvTravelFood.aspx?IsTransData=1&UnitId=193",
+                dataType: "json",
+                success: function(data){
+                    console.log(data)
+
+                    const cleanData = data.map(function(item, index){
+                        
+                        let name = (item.Name ?? "").trim();
+                        if (name == ""){
+                            name = "未提供"
+                        }
+
+                        let img = (item.PicURL ?? "").trim();
+                        if (img == ""){
+                            img = "未提供"
+                        }
+
+                        let address = (item.Address ?? "").trim();
+                        if (address == ""){
+                            address = "未提供"
+                        }
+                        let city = (item.City ?? "").trim();
+                        let town = (item.Town ?? "").trim();
+
+                        let msg = (item.HostWords ?? "").trim();
+                        if (msg == ""){
+                            msg = "未提供"
+                        }
+
+                        let email = (item.Email ?? "").trim();
+                        if (email == ""){
+                            email = "未提供"
+                        }
+                        
+                        return {
+                            Id: index + 1,
+                            Name: name,
+                            Img: img,
+                            Address: city + town + address,
+                            Msg: msg,
+                            Email: email
+                        };
+
+
+                    });
+
+                    console.log("清洗後的資料：", cleanData)
+
+                    //先清空mybody(保留結構方便查看)
+                    $("#mybody").empty();
+                    cleanData.forEach(function(item){
+                        let strHtml =`<tr>
+                                <td data-theme="編號"><span>${item.Id}</span></td>
+                                <td data-theme="名稱"><span>${item.Name}</span></td>
+                                <td data-theme="圖片"><span>
+                                    <img src=${item.Img} alt="" class="img-fluid">
+                                </span></td>
+                                <td data-theme="地址"><span>${item.Address}</span></td>
+                                <td data-theme="簡介"><span>${item.Msg}</span></td>
+                                <td data-theme="email"><span>${item.Email}</span></td>
+                            </tr>`
+                        
+                        $("#mybody").append(strHtml);
+                    });
+
+                },
+                error: function(err){
+                    console.log(err)
+                }
+
+            });
+
+        });
+    </script>
+    <div class="display-3 text-center">我的表格</div>
+    <div class="container">
+        <!-- 表格/margin top/框線分隔/鼠標移動的資料有色/表格雙色交叉 -->
+        <table class="table mt-3 table-bordered table-hover table-striped table-768">
+            <caption>表1 景點列表</caption>
+            <thead class="table-dark">
+                <tr>
+                    <th>編號</th>
+                    <th>名稱</th>
+                    <th>圖片</th>
+                    <th>地址</th>
+                    <th>簡介</th>
+                    <th>email</th>
+                </tr>
+            </thead>
+            <tbody id="mybody">
+                <tr>
+                    <td data-theme="編號"><span>001</span></td>
+                    <td data-theme="名稱"><span>雞排</span></td>
+                    <td data-theme="圖片"><span>
+                        <img src="https://ezgo.ardswc.gov.tw/_api/content/images/agrispots/25819/480x360_agrispots-image--i0uqxsgseicmbf12-ztpa.jpg" alt="" class="img-fluid">
+                    </span></td>
+                    <td data-theme="地址"><span>10</span></td>
+                    <td data-theme="簡介"><span>不辣 同志特徵照顧活力快樂加拿大暫時擴大原始碼大師有意石油，是指正在，大多數法國，吃飯充滿此刻年度手續計算機分析高興資料語音以便本月頻道好友，碩士顧問保護是以邀請打了，一場來電變得將軍民國自身早已證券，自。</span></td>
+                    <td data-theme="email"><span>001</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

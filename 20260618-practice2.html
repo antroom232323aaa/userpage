@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>切版練習3</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/roller.css">
+    <style>
+        .box01 {
+            height: 200px;
+        }
+
+        .box02 {
+            height: 90px;
+            margin-top: 15px;
+            text-align: center;
+            line-height: 90px;
+            font-size: 48px;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        @media screen and (min-width: 768px) {
+            .box02 {
+                height: 180px;
+                line-height: 180px;
+            }
+        }
+
+        @media screen and (min-width: 992px) {
+            .box02 {
+                width: 180px;
+                border-radius: 50%;
+            }
+        }
+
+        @media screen and (min-width: 1200px) {
+            .box02 {
+                height: 220px;
+                width: 220px;
+                line-height: 220px;
+                border-radius: 50%;
+            }
+        }
+
+        .box03 {
+            min-height: 400px;
+            margin-top: 15px;
+            margin-right: 15px;
+            padding: 15px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;            
+            line-height: 1.6;
+
+        }
+    </style>
+</head>
+
+<body>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+
+    <script>
+        $(function () {
+            $.ajax({
+                type: "GET",
+                url: "http://127.0.0.1:3000/travelFood",
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+
+                    const cleanData = data.map(function (item, index) {
+                        let name = (item.Name ?? "").trim();
+                        if (name == "") {
+                            name = "未提供名稱";
+                        }
+
+                        let img = (item.PicURL ?? "").trim();
+                        if (img == "") {
+                            img = "未提供圖片";
+                        }
+
+                        let address = (item.Address ?? "").trim();
+                        if (address == "") {
+                            address = "未提供地址";
+                        }
+                        let city = (item.City ?? "").trim();
+                        let town = (item.Town ?? "").trim();
+
+                        let msg = (item.HostWords ?? "").trim();
+                        if (msg == "") {
+                            msg = "未提供簡介";
+                        }
+
+                        let email = (item.Email ?? "").trim();
+                        if (email == "") {
+                            email = "未提供電子郵件";
+                        }
+
+                        return {
+                            Id: index + 1,
+                            Name: name,
+                            Img: img,
+                            Address: city + town + address,
+                            Msg: msg,
+                            Email: email
+                        };
+
+                    });
+
+                    console.log(cleanData);
+
+                    $("#myrow").empty();
+
+                    function createBox03(item) {
+                        return `<div class="col-12 col-md-6 col-lg-4">
+                                    <div class="box03 bg-warning d-flex flex-column justify-content-between roller-right">
+                                        <div class="roller_box">
+                                            <button class="btn btn-primary">
+                                                <a href="#" class="text-decoration-none text-danger">查看更多</a>
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <img src=${item.Img} alt="" class="img-fluid rounded mb-2">
+
+                                            <h5 class="fw-bold text-center mb-2">${item.Name}</h5>
+
+                                            <p class="mb-1 text-muted small">
+                                                ${item.Address}
+                                            </p>
+
+                                            <p class="mb-2 text-secondary">
+                                                ${item.Msg}
+                                            </p>
+
+                                            <p class="mb-2 small text-secondary">
+                                                ${item.Email}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>`;
+                    }
+
+                    $("#myrow").append(
+                        createBox03(cleanData[0]),
+                        createBox03(cleanData[23]),
+                        createBox03(cleanData[24]),
+                        createBox03(cleanData[25])
+                    );
+
+                },
+                error: function (err) {
+                    console.log(err);
+                }
+            });
+        });
+    </script>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12 d-none d-sm-block">
+                <div class="box01 bg-success">header</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="box02 bg-primary">選單01</div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="box02 bg-primary">選單02</div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="box02 bg-primary">選單03</div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-3">
+                <div class="box02 bg-primary">選單04</div>
+            </div>
+        </div>
+
+        <div class="row" id="myrow">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="box03 bg-warning d-flex flex-column justify-content-between roller-right">
+                    <div class="roller_box">
+                        <button class="btn btn-primary">
+                            <a href="#" class="text-decoration-none text-danger">查看更多</a>
+                        </button>
+                    </div>
+                    <div>
+                        <img src="images/bus01.avif" alt="" class="img-fluid rounded mb-2">
+
+                        <h5 class="fw-bold text-center mb-2">旅遊景點001</h5>
+
+                        <p class="mb-1 text-muted small">
+                            地址：尚未載入
+                        </p>
+
+                        <p class="desc mb-2 text-secondary">
+                            程式千萬分鐘這一點記錄歡迎翻譯一口依靠，影片上次消費者設定監督廣大，兩人一把淡淡轉移本網也不電視職務請求，性能老婆一步走出焦點線上買了除了對了細胞實現今日，你不有一些趨勢大學英文股東經濟吸引推廣，三人來源忽然家庭今日你的實踐登錄賺錢消息什麼事，達到家人閲。
+                        </p>
+
+                        <p class="mb-2 small text-secondary">
+                            Email：尚未載入
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="col-12 col-md-6 col-lg-4 roller-right">
+                <div class="roller_box">
+                    <button class="btn btn-primary">查看更多</button>
+                </div>
+                <div class="box03 bg-warning">
+                    <img src="images/bus01.avif" alt="" class="img-fluid">
+                    <h2 class="text-center fw-bold">旅遊景點001</h2>
+                    <h5>熱門足球大門回事校園利用元素投資者成人網易，非常吸收免費版，不懂一隻看出商城隱藏對她，老人房價，篇。</h5>
+                </div>
+            </div> -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="box03 bg-warning">2</div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="box03 bg-warning">3</div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="box03 bg-warning">4</div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="box03 bg-warning">5</div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="box03 bg-warning">6</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
