@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
+
+:root {
+    /* 主色系 */
+    --color-primary: #5B6C5D;
+    /* 抹茶綠 */
+    --color-secondary: #8B5E3C;
+    /* 茶褐色 */
+    --color-accent: #C84C31;
+    /* 朱紅色 */
+
+    /* 背景色 */
+    --color-bg: #F7F3EB;
+    /* 和紙白 */
+    --color-bg-alt: #EDE6D6;
+    /* 生成色 */
+
+    /* 文字色 */
+    --color-text: #2B2B2B;
+    /* 墨色 */
+    --color-text-light: #6E6A64;
+    /* 灰墨色 */
+
+    /* 邊框與分隔 */
+    --color-border: #D8CDB8;
+    /* 淡竹色 */
+
+    /* 狀態色 */
+    --color-success: #6B8E4E;
+    /* 若竹色 */
+    --color-warning: #D39B2A;
+    /* 山吹色 */
+    --color-error: #B0413E;
+    /* 深朱色 */
+
+    /* 陰影 */
+    --shadow-color: rgba(43, 43, 43, 0.12);
+}
+
+.fw-100{
+    font-weight: 100;
+}
+
+.fw-200{
+    font-weight: 200;
+}
+
+.fw-300{
+    font-weight: 300;
+}
+
+.fw-400{
+    font-weight: 400;
+}
+
+.fw-500{
+    font-weight: 500;
+}
+
+.fw-600{
+    font-weight: 600;
+}
+
+.fw-700{
+    font-weight: 700;
+}
+
+.fw-800{
+    font-weight: 800;
+}
+
+.fw-900{
+    font-weight: 900;
+}
+
+.color-error{
+    color: var(--color-error);
+}

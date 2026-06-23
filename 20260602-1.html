@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人首頁</title>
+    <link rel="stylesheet" href="css/all.min.css">
+    <style>
+        :root {
+            /* ===== 背景色 ===== */
+            --color-background: #aff3ba;
+            --color-background-secondary: #f4f6f8;
+            --color-surface: #ffffff;
+            --color-surface-hover: #f8fafc;
+
+            /* ===== 邊框色 ===== */
+            --color-border: #e5e7eb;
+            --color-border-light: #f1f5f9;
+            --color-border-focus: #93c5fd;
+
+            /* ===== 文字色 ===== */
+            --color-text-primary: #1f2937;
+            --color-text-secondary: #4b5563;
+            --color-text-muted: #9ca3af;
+            --color-text-inverse: #ffffff;
+
+            /* ===== 品牌主題色 ===== */
+            --color-primary: #3b82f6;
+            --color-primary-hover: #2563eb;
+            --color-primary-light: #dbeafe;
+
+            --color-secondary: #8b5cf6;
+            --color-secondary-hover: #7c3aed;
+            --color-secondary-light: #ede9fe;
+
+            /* ===== 狀態色 ===== */
+            --color-success: #10b981;
+            --color-success-light: #d1fae5;
+
+            --color-warning: #f59e0b;
+            --color-warning-light: #fef3c7;
+
+            --color-danger: #ef4444;
+            --color-danger-light: #fee2e2;
+
+            --color-info: #06b6d4;
+            --color-info-light: #cffafe;
+
+            /* ===== 互動元素 ===== */
+            --color-link: #2563eb;
+            --color-link-hover: #1d4ed8;
+
+            /* ===== 陰影 ===== */
+            --color-shadow: rgba(15, 23, 42, 0.08);
+
+            /* ===== 遮罩層 ===== */
+            --color-overlay: rgba(15, 23, 42, 0.4);
+        }
+
+        .s01{
+            background-color: var(--color-background);
+            height: 100vh;
+            position: relative;
+        }
+
+        .s01 .box01{
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-secondary);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .s01 .box02{
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-secondary);
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+
+        .s01 .box03{
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-secondary);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .s01 .box04{
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-secondary);
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+        .s01 .userImg{
+            position: absolute;
+            top: 100px;
+            bottom: 100px;
+            left: 100px;
+            right: 100px;
+            background-color: var(--color-danger);
+            background-image: url(images/guga01.avif);
+            background-position: center center;
+            background-size: cover;
+            border-radius: 10px;
+            box-shadow: 2px 2px 2px 2px var(--color-shadow);
+        }
+
+        .s01 .userText{
+            position: absolute;
+            top: 20%;
+            left: 15%;
+            right: 15%;
+        }
+
+        .s02{
+            padding: 40px 40px;
+            background-color: var(--color-warning-light);
+        }
+
+        .s02 h2{
+            text-align: center;
+            font-size: 36px;
+        }
+
+        .s02 .card{
+            display: inline-block;
+            width: 240px;
+            height: 140px;
+            background-color: var(--color-primary);
+            border-radius: 5px;
+        }
+
+        .s02 .card h3{
+            color: var(--color-text-primary);
+            margin-bottom: 5px;
+            margin-left: 20px;
+        }
+
+        .s02 .card p{
+            color: var(--color-text-primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+            margin-left: 20px;
+        }
+
+        .s02 .card a{
+            background-color: var(--color-border-focus);
+            color: var(--color-text-inverse);
+            text-decoration: none;
+            border-radius: 5px;
+            margin-left: 20px;
+            margin-bottom: 20px;
+            padding: 10px 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <section class="s01">
+        <div class="box01"></div>
+        <div class="box02"></div>
+        <div class="box03"></div>
+        <div class="box04"></div>
+        <div class="userImg"></div>
+        <div class="userText">
+            <h1>咕咕嘎嘎履歷</h1>
+            <hr>
+            <h2>來說含有經常事務管。</h2>
+            <p>支撐整合取得意義，心情頓時簡歷性格很好，區域一套預防，書庫。</p>
+        </div>
+    </section>
+    <section class="s02">
+        <h2>我的作品</h2>
+
+        <div class="card">
+            <h3>切版練習</h3>
+            <p>用HTML、CSS練習切版</p>
+            <a href="20260527-1.html" target="_blank">查看作品</a>
+        </div>
+
+        <div class="card">
+            <h3>暫無連結</h3>
+            <p>暫時沒東西</p>
+            <a href="#">查看作品</a>
+        </div>
+
+    </section>
+</body>
+
+</html>
