@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表單練習</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        /* ===============================
+   Enterprise Warehouse Theme
+================================== */
+
+        body {
+            background: #f4f7fb;
+            font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+            color: #2c3e50;
+        }
+
+        /* 標題 */
+
+        .display-4 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f3c88 !important;
+            margin-bottom: 30px;
+            border-left: 6px solid #1f3c88;
+            padding-left: 18px;
+        }
+
+        /* 卡片 */
+
+        .form-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            border: 1px solid #e8edf3;
+        }
+
+        /* Label */
+
+        .form-label,
+        .form-check-label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        /* Input */
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid #d7dde7;
+            transition: .25s;
+            min-height: 48px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #1f6feb;
+            box-shadow: 0 0 0 .15rem rgba(31, 111, 235, .18);
+        }
+
+        /* Floating */
+
+        .form-floating>label {
+            color: #7d8793;
+        }
+
+        /* checkbox */
+
+        .form-check {
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: .25s;
+        }
+
+        .form-check:hover {
+            background: #f7f9fc;
+        }
+
+        /* Switch */
+
+        .form-switch {
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        /* 區塊 */
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f3c88;
+            border-left: 4px solid #1f6feb;
+            padding-left: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* 驗證 */
+
+        .valid-feedback {
+            font-size: .85rem;
+        }
+
+        .invalid-feedback {
+            font-size: .85rem;
+        }
+
+        /* 按鈕 */
+
+        .btn {
+            border-radius: 8px;
+            padding: 10px 28px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #1f6feb;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #165dcc;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background: #5a616d;
+        }
+
+        /* 確認區 */
+
+        #checkMsg {
+            margin-top: 35px;
+        }
+
+        #checkMsg .display-5 {
+            background: #1f3c88 !important;
+            color: #ffffff !important;
+            border-radius: 12px 12px 0 0;
+            padding: 20px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+        }
+
+        #showMsg {
+            background: #fff !important;
+            border: 1px solid #dfe6ef;
+            border-top: none;
+            padding: 25px !important;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+        }
+
+        #showMsg h4 {
+            font-size: 1rem;
+            border-bottom: 1px solid #eceff5;
+            padding: 10px 0;
+            margin: 0;
+        }
+
+        /* checkbox區 */
+
+        #choose_group,
+        #extra_group {
+            padding: 20px 24px;
+            border-radius: 10px;
+            background: #fafbfd;
+            border: 1px solid #dde5ef;
+        }
+
+        #choose_group .form-check,
+        #extra_group .form-check {
+            margin-bottom: 12px;
+            padding-left: 1.8rem;
+        }
+
+        #choose_group .form-check:last-child,
+        #extra_group .form-check:last-child {
+            margin-bottom: 0;
+        }
+
+        #choose_group .form-check-input,
+        #extra_group .form-check-input {
+            margin-left: -1.8rem;
+        }
+
+        /* Container */
+
+        .container {
+            max-width: 1100px;
+        }
+
+        /* row */
+
+        .row {
+            margin-top: 10px;
+        }
+
+        /* 動畫 */
+
+        .form-control,
+        .form-select,
+        .btn,
+        .form-check {
+            transition: all .25s;
+        }
+
+        /* Hover */
+
+        .form-control:hover,
+        .form-select:hover {
+            border-color: #8aaef7;
+        }
+
+        /* icon風格 */
+
+        .display-4::before {
+            content: "📦";
+            margin-right: 12px;
+        }
+
+        /* Header */
+
+        .page-header {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .06);
+        }
+
+        /* Dashboard */
+
+        .dashboard-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+        }
+
+        /* Scroll */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #b7c3d8;
+            border-radius: 20px;
+        }
+
+        /* 響應式 */
+
+        @media(max-width:768px) {
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .display-4 {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .text-end {
+                display: flex;
+                flex-direction: column;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        //let flag_pdName = false;
+
+        $(function () {
+
+            //監聽pdName
+            $("#pdName").on("input", function () {
+                console.log($(this).val().length);
+                let pdName = $(this).val().trim();
+
+                if (pdName.length >= 1 && pdName.length <= 6) {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                    flag_pdName = true;
+                }
+                else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                    flag_pdName = false;
+                }
+            });
+
+            $("#pdNum").on("input", function () {
+                console.log($(this).val());
+                let pdNum = Number($(this).val());
+
+                if (pdNum >= 1 && pdNum <= 10 && pdNum % 1 == 0) {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                }
+                else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                }
+            });
+
+            $("#pdMsg").on("input", function () {
+                console.log($(this).val());
+                let pdMsg = $(this).val().trim();
+
+                if (pdMsg == "Apple" || pdMsg == "Banana" || pdMsg == "Cat" || pdMsg == "Dog") {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                }
+                else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                }
+            });
+
+            $("#pdSize").on("change", function () {
+                console.log($(this).val());
+                let pdSize = $(this).val();
+
+                if (pdSize != "") {
+                    $(this).removeClass("is-invalid");
+                    $(this).addClass("is-valid");
+                }
+                else {
+                    $(this).removeClass("is-valid");
+                    $(this).addClass("is-invalid");
+                }
+            });
+
+            $("#pdCheck").on("change", function () {
+                console.log($(this).prop("checked"));
+
+                let pdCheck = $(this).prop("checked")
+                if (pdCheck) {
+                    $("#pdCheck_label").text("目前狀態：上架");
+                }
+                else {
+                    $("#pdCheck_label").text("目前狀態：下架");
+                }
+            });
+
+            $(".choose_item").on("change", function () {
+                console.log($(".choose_item:checked").length);
+                let count = $(".choose_item:checked").length;
+                if (count > 0) {
+                    $("#choose_group").removeClass("is-invalid");
+                    $("#choose_group").addClass("is-valid");
+                }
+                else {
+                    $("#choose_group").removeClass("is-valid");
+                    $("#choose_group").addClass("is-invalid");
+                }
+            });
+
+            $(".extra_item").on("change", function () {
+
+                let count = $(".extra_item:checked").length;
+                if (count > 0) {
+                    $("#extra_group").removeClass("is-invalid");
+                    $("#extra_group").addClass("is-valid");
+                }
+                else {
+                    $("#extra_group").removeClass("is-valid");
+                    $("#extra_group").addClass("is-invalid");
+                }
+            });
+
+            $("#okBtn").on("click", function () {
+
+                // 用陣列抓出有勾選的value
+                let chooseArray = [];
+                $(".choose_item:checked").each(function () {
+                    console.log($(this).val());
+                    chooseArray.push($(this).val());
+                });
+                console.log(chooseArray);
+
+                if ($("#pdName").hasClass("is-valid") && $("#pdNum").hasClass("is-valid") &&
+                    $("#pdMsg").hasClass("is-valid") && $("#pdSize").hasClass("is-valid") &&
+                    $(".choose_item:checked").length > 0 && $(".extra_item:checked").length > 0) {
+                    let strHTML = `<h4>產品名稱：${$("#pdName").val()}</h4>
+                                    <h4>產品數量：${$("#pdNum").val()}</h4>
+                                    <h4>產品規格：${$("#pdMsg").val()}</h4>
+                                    <h4>產品尺寸：${$("#pdSize").val()}</h4>
+                                    <h4>產品${$("#pdCheck_label").text()}</h4>
+                                    <h4>添加配料：${chooseArray.join(",")}</h4>
+                                    <h4>額外選項：${$(".extra_item:checked").val()}</h4>
+                                    <div class="text-end">
+                                        <div class="btn btn-secondary" id="doubleCancelBtn">取消</div>
+                                        <div class="btn btn-primary">確定</div>
+                                    </div>`;
+                    $("#showMsg").html(strHTML);
+
+                    $("#checkMsg").removeClass("d-none");
+
+                    // 平滑捲動到確認區
+                    $("html, body").animate({
+                        scrollTop: $("#checkMsg").offset().top - 30
+                    }, 500);
+                }
+                else {
+                    Swal.fire({
+                        title: "",
+                        text: "填寫有誤",
+                        icon: "error"
+                    });
+                    $("#checkMsg").addClass("d-none");
+                }
+
+            });
+
+            $("#showMsg").on("click", "#doubleCancelBtn", function () {
+
+                $("#checkMsg").addClass("d-none");
+            });
+        });
+    </script>
+
+    <div class="container py-5">
+        <div class="page-header">
+            <div class="display-4">
+                產品建檔
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="form-card">
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="pdName" placeholder="">
+                        <label for="pdName" class="form-label">產品名稱(字數1~6)</label>
+                        <div class="valid-feedback">名稱符合規定</div>
+                        <div class="invalid-feedback">名稱不符規定</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="pdNum" class="form-label">產品數量(1~10)</label>
+                        <input type="number" class="form-control" min="1" max="10" id="pdNum">
+                        <div class="valid-feedback">數量符合規定</div>
+                        <div class="invalid-feedback">數量不符規定</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="pdMsg" class="form-label">產品規格</label>
+                        <input type="text" class="form-control" list="pdMsgList" id="pdMsg">
+                        <datalist id="pdMsgList">
+                            <option value="Apple"></option>
+                            <option value="Banana"></option>
+                            <option value="Cat"></option>
+                            <option value="Dog"></option>
+                        </datalist>
+                        <div class="valid-feedback">規格OK</div>
+                        <div class="invalid-feedback">無效規格</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="pdSize" class="form-label">產品尺寸</label>
+                        <select id="pdSize" class="form-select is-invalid">
+                            <option value="" disabled selected>---請選擇尺寸---</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                        </select>
+                        <div class="valid-feedback">OK</div>
+                        <div class="invalid-feedback">請選擇一項</div>
+                    </div>
+
+                    <div class="mb-3 form-switch">
+                        <input type="checkbox" class="form-check-input" id="pdCheck" checked>
+                        <label for="" class="form-check-label" id="pdCheck_label">目前狀態：上架</label>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="section-title">
+                            產品添加物
+                        </div>
+                        <div class="is-invalid p-2" id="choose_group">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input choose_item" value="胡椒鹽">
+                                <label for="" class="form-check-label">胡椒鹽</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input choose_item" value="辣椒">
+                                <label for="" class="form-check-label">辣椒</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input choose_item" value="油蔥">
+                                <label for="" class="form-check-label">油蔥</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input choose_item" value="醬油">
+                                <label for="" class="form-check-label">醬油</label>
+                            </div>
+                        </div>
+                        <div class="valid-feedback">OK</div>
+                        <div class="invalid-feedback">請至少選擇一項</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="section-title">
+                            額外選項
+                        </div>
+                        <div class="is-invalid p-2" id="extra_group">
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input extra_item" name="radio01" value="紙包裝">
+                                <label for="" class="form-check-label">紙包裝</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input extra_item" name="radio01" value="塑膠包裝">
+                                <label for="" class="form-check-label">塑膠包裝</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input extra_item" name="radio01" value="無包裝">
+                                <label for="" class="form-check-label">無包裝</label>
+                            </div>
+                        </div>
+                        <div class="valid-feedback">OK</div>
+                        <div class="invalid-feedback">請選擇一項</div>
+                    </div>
+
+                    <div class="text-end mt-4">
+                        <div class="btn btn-outline-secondary me-2">
+                            取消
+                        </div>
+                        <div class="btn btn-primary px-4" id="okBtn">
+                            建立產品
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center d-none" id="checkMsg">
+            <div class="col-lg-8 col-xl-7">
+                <div class="display-5 text-center mt-4">建檔明細確認</div>
+                <div id="showMsg"></div>
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
